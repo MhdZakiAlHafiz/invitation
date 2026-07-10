@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Outfit:wght@400;500;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-comic: "Comic Neue", cursive, sans-serif;
+  --font-sans: Outfit, sans-serif;
+  --animate-bounce-slow: bounce 2s infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-900 text-white font-sans overflow-x-hidden antialiased;
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+/* Custom Comic Style Styles */
+.comic-border {
+  border: 4px solid #000000;
+}
+
+.comic-shadow {
+  box-shadow: 6px 6px 0px 0px #000000;
+}
+
+.comic-shadow-sm {
+  box-shadow: 4px 4px 0px 0px #000000;
+}
+
+.comic-shadow-lg {
+  box-shadow: 8px 8px 0px 0px #000000;
+}
+
+.comic-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 12px 12px 0;
+  border-style: solid;
+  border-color: #ffffff transparent;
+  display: block;
+  width: 0;
+}
+
+.comic-bubble-border::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 16px 16px 0;
+  border-style: solid;
+  border-color: #000000 transparent;
+  display: block;
+  width: 0;
+  z-index: 10;
+}
+
+.comic-bubble-border::before {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 12px 12px 0;
+  border-style: solid;
+  border-color: #ffffff transparent;
+  display: block;
+  width: 0;
+  z-index: 20;
+}
+
+/* Running Animations */
+@keyframes arm-swing-left {
+  0%, 100% {
+    transform: rotate(-30deg);
+  }
+  50% {
+    transform: rotate(40deg);
+  }
+}
+
+@keyframes arm-swing-right {
+  0%, 100% {
+    transform: rotate(40deg);
+  }
+  50% {
+    transform: rotate(-30deg);
+  }
+}
+
+@keyframes leg-swing-left {
+  0%, 100% {
+    transform: rotate(-45deg);
+  }
+  50% {
+    transform: rotate(35deg);
+  }
+}
+
+@keyframes leg-swing-right {
+  0%, 100% {
+    transform: rotate(35deg);
+  }
+  50% {
+    transform: rotate(-45deg);
+  }
+}
+
+@keyframes body-bounce {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-8px) scaleY(0.96);
+  }
+}
+
+.animate-arm-left {
+  animation: arm-swing-left 0.5s ease-in-out infinite;
+}
+
+.animate-arm-right {
+  animation: arm-swing-right 0.5s ease-in-out infinite;
+}
+
+.animate-leg-left {
+  animation: leg-swing-left 0.5s ease-in-out infinite;
+}
+
+.animate-leg-right {
+  animation: leg-swing-right 0.5s ease-in-out infinite;
+}
+
+.animate-runner-body {
+  animation: body-bounce 0.5s ease-in-out infinite;
+}
+
+/* Clouds and drifting animations */
+@keyframes cloud-drift-slow {
+  0% {
+    transform: translateX(-5%);
+  }
+  50% {
+    transform: translateX(5%);
+  }
+  100% {
+    transform: translateX(-5%);
+  }
+}
+
+@keyframes cloud-drift-fast {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(8%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift-slow 20s ease-in-out infinite;
+}
+
+.animate-cloud-fast {
+  animation: cloud-drift-fast 12s ease-in-out infinite;
+}
+
+/* Custom override for vite root to make it full width */
+#root {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
